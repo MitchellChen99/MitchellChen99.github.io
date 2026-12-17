@@ -114,6 +114,9 @@ img{max-width:100%;display:block}
 .hero-side{position:relative;justify-self:end;width:min(25vw,360px);margin-bottom:-1.5rem}
 .figure-stage{position:relative;width:100%;aspect-ratio:4/5;isolation:isolate}
 .figure-glow{position:absolute;left:50%;top:30%;width:106%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(69,92,233,.6) 0%,rgba(69,92,233,.34) 32%,rgba(69,92,233,.1) 56%,rgba(69,92,233,0) 72%);filter:blur(18px);z-index:0;pointer-events:none;will-change:transform}
+/* ring mask cut to the union silhouette of every pose: the wrapper stays put while the ring shifts inside it,
+   so the dashed ring and the travelling dot are only ever drawn where the body does not cover them */
+.figure-ring-clip{position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XR8FbrfKvotPAtx0Z11ceolSn5c");mask-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XR8FbrfKvotPAtx0Z11ceolSn5c");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .figure-ring{position:absolute;left:50%;top:46%;width:94%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px dashed rgba(28,29,32,.24);border-radius:50%;z-index:1;pointer-events:none;will-change:transform}
 .figure-orbit{position:absolute;inset:-1px;border-radius:50%;will-change:transform}
 .figure-orbit::after{content:"";position:absolute;left:50%;top:0;width:9px;height:9px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px rgba(69,92,233,.16)}
@@ -382,7 +385,9 @@ body.modal-open{overflow:hidden}
       <div class="hero-side fade-up" style="--d:.55s">
         <div class="figure-stage" id="figureStage">
           <div class="figure-glow" id="figureGlow" aria-hidden="true"></div>
-          <div class="figure-ring" id="figureRing" aria-hidden="true"><i class="figure-orbit" id="figureOrbit"></i></div>
+          <div class="figure-ring-clip" aria-hidden="true">
+            <div class="figure-ring" id="figureRing"><i class="figure-orbit" id="figureOrbit"></i></div>
+          </div>
           <div class="figure-imgs" id="figureImgs">
             <img class="fig-frame is-base" data-yaw="0" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HFpAbDxB1oUqAgxJTZZcoHWtnUb" width="720" height="900" alt="Mitchell Chen 的 3D 卡通形象" fetchpriority="high">
             <img class="fig-frame" data-yaw="-2" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P6Q7bKYDro1PFwxWywJcKfnRnOf" width="720" height="900" alt="" aria-hidden="true" fetchpriority="high">
