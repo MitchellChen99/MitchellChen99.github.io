@@ -124,7 +124,10 @@ img{max-width:100%;display:block}
 .fig-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .fig-frame.is-base{opacity:1}
 /* the laugh frame is only ever painted on the canvas; the <img> itself stays invisible */
-.fig-smile{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;user-select:none;-webkit-user-drag:none}
+/* smile frames: the full 46-angle grid, kept out of the DOM flow and lazy-loaded so the first paint stays light */
+.figure-smiles{display:none;position:absolute;inset:0;opacity:0;pointer-events:none}
+.figure-smiles.is-on{display:block}
+.fig-smile-frame{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .figure-imgs.is-live .fig-frame{visibility:hidden}
 .figure-bubble{position:absolute;right:74%;top:17%;z-index:3;white-space:nowrap;font-size:.84rem;font-weight:500;color:#fff;background:var(--dark);padding:.6rem .95rem;border-radius:16px 16px 4px 16px;opacity:0;transform:translateY(10px) scale(.86);transform-origin:100% 100%;transition:opacity .35s ease,transform .5s var(--ease);pointer-events:none}
 .figure-stage.is-hover .figure-bubble{opacity:1;transform:none}
@@ -611,7 +614,238 @@ body.modal-open{overflow:hidden}
             <img class="fig-frame" data-yaw="-52" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KI3FbmhDIosNHdx5gWqcohVxnbh" width="720" height="900" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
             <img class="fig-frame" data-yaw="-52" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AvRZbAVztoBXU6xYUXMcpISPnOb" width="720" height="900" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
             <img class="fig-frame" data-yaw="-52" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Oj3zbiKndo28KNxv52qcTG1QnUT" width="720" height="900" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
-            <img class="fig-smile" id="figureSmile" data-yaw="0" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JAm4b8u1ioxDDsxIX06cxWRdnXY" width="720" height="900" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
+            <div class="figure-smiles" id="figureSmiles" aria-hidden="true">
+              <img class="fig-smile-frame" data-yaw="0" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/A9k4bGhmYodjA4x5HJccab5Inxc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-2" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QstEbLm8EoKWDNxqaukcIlSMnUh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="2" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UzjVbOAjPoJYQGx5X1UctSCLn0b" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="0" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PM1Abl5LQovzalxp41dceAxLnNf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-2" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BfhBbgiqsoxm9exscvzcI7Y9nZf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="2" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/InIkbsT69otKLwxUliQcEDzFnKg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-4" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IRWHbtz5io2vkdxEOCXcfpxknxb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="4" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WIW9bcMtiohNI3xFKydccXCznQe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="0" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VtmKbtxLpoVxJDxLBw8cJrEInbd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-4" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NpCSbKLIHoUgJoxGUEfcahTEnbe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="4" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CMNqb5BHloJRW7xHgMScLNrynyb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-2" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZPqIb7uLronz0WxhSQjcOGManGe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="2" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CJjnbagCBoAS5RxtJtXc83YZn8d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-4" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QPv7bd3kyo7PBXxHoCTcR2y8nbf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="4" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ocopbxtu7o5LMexDjtnczwPvnJf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-6" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XBtEbFpwjoPmuVx4OdIcMhgDnGb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="6" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KB2CbsrNXoRUk0xhLSGcHuj4nhc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-6" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J7W1bNt30oVrAvxWmRBcPbSwnRN" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="6" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KfXobqp6YoD5nExNwsJcafkyn2b" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="0" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AU8SbwPe9oSwekx66AncfDqJnDe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-2" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RyOXbn0qAoQFhxxEgtEcmYUQngd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="2" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XDdjbcVfmocuRoxwbuucOX6AnNc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-7" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/X0UBbxPw8omeiyxBcxyciWgRnRh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="7" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DnHvbvzT5or1KWxF9DLcJPdqn6I" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-7" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ULg4bG1G1oGJ4ixhRIXck6STnYW" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="7" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QIsibdzuho4ZnDxNafCcRceDnig" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-6" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Or2Sb96mdotqdhx6pOAcQj8pnLe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="6" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P5CMbu5ymoL27PxH6Lqc2RtPnCc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-4" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XlsdbCv8MoOZ3JxtLf7c1hAongg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="4" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HibqbmIGIoNb2qx2SqQcSguznXb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-7" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZLcwbvPKWo6XEsxVIvJciBdAn8d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="7" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FvkpbKHt5o93Ozxa8J2cxlMHnod" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="0" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KCIXbkqt6omLOTxBQXdcst7onEC" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-6" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ViEtbNPPToFV6RxMTpicGOoWn3b" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="6" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M2Bqb4sXZog2BvxdP6hcrjpRn3d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-2" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XoJGbNlNnou1SMxiJ19ceUMdnYV" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="2" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IGDJbqV79oLPTLxhPHLcqPcEnLc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-7" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V4wAbEoL3obnYjxrDupcyqHsnbg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="7" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FW8xbg0H6o7wWAxnJMAcPx7wnkh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-4" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Dg6JbXUJcoZJ6Kxa1XXcSlGOnCe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="4" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YzOfbOK3Oowrrox8N4ucGIzWnpc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-10" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VyG7bxZUho3u2vxTrNkc4nbQnve" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="10" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UmaTbkL9doPEF6xZ6BecKU2bnLb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-10" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M5bcbMqCkor72QxqQDlcW4dAnXd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="10" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V8gHbseR9o3t6oxYyrqceFjonye" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-6" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fbx9bi0K0oQPu1xNHyocmuAMnUh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="6" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QDDtb8c3vocBltxVhrfcsntSnrc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-10" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Dm3XbQC71oXfNLxEVkkchNeSnfb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="10" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E9kCbaodFodLFCxFYYZcDmN9nwe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-11" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SvMjbeVpzom4ulxv3Tjc1k33nyh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-11" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VRUIbpUmAoEX5Px6VNCcRzqznNh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-7" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QsBQbpF0FojXBqxMypxcnEwsnrf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="7" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PGxHbs4sJorH4UxpHC9cJLQZnug" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-11" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VlX8bZtgBobRyAxQamAcVSnKnKc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-10" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NWcKbfG1jogy1KxSIawchVnKngd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="10" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D5Ipbi0VaoNPcFx1ZP2cHBesn9f" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="12" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TA1dbE1W2oAkkgxaZRbcSAXQnMg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="12" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JFZkbI3HaomAAXx2TSbcGacMnWh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="12" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KuxCbXt1Fo54GexQCV7cADIYnuc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-11" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JDjnbYzf5otPw3xRyaycxTFvnAe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-10" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OktZb2jQGowQbsxXTHyc62nTnSb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="10" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ui4kb3UUvoDAmkxeQgecaRRHn9f" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="12" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P697bfNHrobrCuxmQOccSmXVnng" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-14" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LqZLb4rcIofPW6x2B2kckqSjnGb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="14" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vqqqb8CPqo3mfrxLVR2czEIxnhf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-11" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H7tjb7h9koP6UZx7y38cp1dUn0e" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-14" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VqZ0b9Fbrosio9xDsXNcjbyXnSf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="14" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/U2DFbql9totrhaxZ4y8cRYxAnGc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-14" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S5bmbC5nOoVpBrxR0w7cWk3anP3" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="14" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Gui8bghgFooQfTxEIV5c8BB3nFf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="12" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FHJHbNjCNoYjIMxUK7ncc6jkn0b" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-14" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LuhvbfNoaoV9PjxY0LBc4kcPnTf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="14" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XeYXb6vHIouw3oxC2s2cclV5nxX" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-16" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LNkDbaZJKo1bUgxxrZEc0ke9nah" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="16" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Tj45b1UBMokyL1xROHycwY3Vnlg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-16" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CYezbkGtDoE7snxKCpqcTqsBngg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="16" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Dyp8bUbkYoJRsjx6xkFcoQMcnjc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-14" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/T2LsbiXABoskIYx0NVdcFMDEnLh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="14" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BxWwbIEy4owc5YxcHStcdaTcngA" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-16" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DOYibPNEEoQK4QxXS6rcMsMonTb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="16" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YQscbsORRoVMr0xCRssccZfVn4B" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-16" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HJ23bNF9yojYMnxwcJkcZinxnJd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="16" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SNF2bPBJhonWnCxKRxDcQlrNnJh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-18" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OaAtb4rvNoCaqjxCqqXcGBsrnTb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="18" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ROMlbGakhoGp46xY87ycSmrunYb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-18" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MosabeOqdoqmnuxFpcGcS8svnPe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="18" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PrXubB93ToUPaUx9dNxcCggnnNA" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-16" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bv2qbxiSgo7sFVxRb3xcMnmjn2d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="16" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M0wzbnWmfot7LPxjTpXcKb1ynNe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-18" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NkkUbUniooiatExmWGRcXPvFnWd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="18" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZqxNbxM0ioWHBUxZ5Kmc40ztn1d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-19" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XAfUbjOa2ooy9PxZItwcZdXXn5g" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-19" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JaXKbn6M7oaUq1xh4W3c6JWwnda" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-18" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LOLSbik0Jog1G9x7OwgcRgKYnog" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="18" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V5t7bA7cSogm5oxp5qicILMqn5f" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-19" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UNbRbyD7aoVaWuxU8p9cPagpnPb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="20" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SAo1bF62poEvScxFQdJcpOVxnae" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-18" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Rs2pbUDZAoi35yxH8CdcPWH9njg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="18" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/W9hqbufCEoVkJ3xqBl0cZQLvnPc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-19" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ji1vbj9BHoCTWmxvuuBcWUmnnWc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="20" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Hme1bcnfooTuR7xZvSrcLAAHn9d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="20" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BZa6bk8FKoBlQ6xXPBCc3cIFntu" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-19" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Pi0IbuqJAoLCSFxlLRzcBuJOnfb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="20" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UKN8bZs1So9N6Mx1yNWc5Co0nph" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="20" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ku9xb1JK2otB45xOEgXcg3xGn7b" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-22" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TcwRbPEeCoAJSixa0SLcitXwn1b" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-22" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FXIZbsDCuopeXexEGqccMj43nHg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-22" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GocXbjkKMo1RcuxVo9BczsLfnbg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-22" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V0qhbb53NotbR8xNDcVc009Gnje" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="23" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RmXWbUpocoXWxFxDhXUcLg4fnfc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="23" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uf5Ab8YlRo9sR7xOfapcUt7Lnyc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="23" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JrQrbxOpooAuzBxutq7cznRfn2e" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-22" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PkplbgvpXoym4HxA2UlcqkLNn7f" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="23" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JKRCbeaMIo1mQ3xCuSHcIaumnEg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-24" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FyRZbr1YVoVDHjx2c9kcYvann7d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-24" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TB3gbJZ9UoASJXxF9hWcWJbznsc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-24" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Y46MbX2t6oFwWoxUJMUcAXednXc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="23" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GPjMbVHBboWHSfxsX9qc55vVnkg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-24" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UqCqbIv7dopNfHxLfQmczuZ1n2e" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="25" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Zmfjbk7aqoCaMcxzMPxcrQPpn9e" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="25" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bf0Sb4cHyoK6FZxphlpcjLGxnOg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="25" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E0lnbPTh7oaFRpx6V4xcEFHDnKb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-24" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GloZbIqj4oKbPlxoJErchYl6nyh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="25" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PVuDbmOCoo8PCCx2CJ2cEzrfnD6" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-26" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EG6VbCENro7ExKx7qxVcLcoTn8d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-26" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B5ISb7suxof6TKx5JMccAhuknIe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-26" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PD1Yb9brRoCjUsxcmD4cOR0FnXb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="25" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HkGYbmZuGogSk8xmSGNcO4tZnQg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-26" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VpyAbQSi5oqwWaxQfyfctPZJnXg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="27" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FBisbdvPtoxS7bxD5x8crWdMnnh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="27" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UghUbOAfHozOpPx23tBcck1Jnxc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="27" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DHmzb9B4fouhYUx13fncLiwXnfd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-26" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XBgBbWlnVoNsY1xSRgJc3x2UnIe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="27" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XyOZbJuULoo3rHxbGBFcZD9fn6g" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-28" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R7qEbaSDNo7GKpxrQCicwO2pnFb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-28" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LlYYbFNu5ox5fvxk79PcMHW9n6b" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-28" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EDW7b7HVuoMRffxmIlccJh3Dneh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="27" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Wsr4b3WYIofT56xObNecIlWcn0e" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-28" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EReWb9NnUoIrSuxu0mhc8xYEnbe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-28" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V6QYbJS5voyPYgx0fVncWrYVnIe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-30" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O4YKbOMn4ooURixd9dNcOqoxn2e" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="30" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OPJIb9N5GoUV5rxt7Qnc2iw8n9g" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-30" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TUGWbyHrSomhvNxmJ9Gcz5gonyd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="30" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SujMbPrNdoR4y4xCAGJcXfDOnwh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-30" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YBuUbXGuMoKTYAxM1Vsc9eBvnpc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="30" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SVzLbSHS7o4hrLx1a3ycKAojnZf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-30" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B57TbdLbDo93HxxkcRJcXoj1n0c" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="30" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/C3ORbXSlXoznIQxzWgicW7v5nif" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-30" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EjFBbfgf1oeXK6xywRucxWyynYg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="30" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HZK5bmebEofmhnx4SO1cStuynGd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-32" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XIb2bQq7DoBCRUxHAwzc1IKqnsd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-32" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Dwx0b6p8LoSpNExy3BqcWhNCnDe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-32" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GWUabyN4toI9a7xcMeacP2ranqf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-32" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I1Tgba8zBoS618xy3SrciJohnfb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="33" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VaYIb4NocoDiKexgpMAcfWJmntf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="33" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Kg79bgS28oun90xlaqUcU7Sxnfc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-32" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Z1gHbdBrDo0dvoxDhHwcsHTJnrf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="33" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Brj9bMi57ocxXXxwR57cEavxnbb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="33" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Uaugb9AoaoS5CFxmM2PcWJ7DniO" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-34" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WVeSb013FoLhRLxjuvzcJWG5n2f" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-34" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QZrcbMfMqo80XPx2LTec4QN7nlc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="33" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ilwkb3cl5o5jVIx7ubmcNu7EnPe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-34" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QaA9bSq4CoKiq3xe0L1cCsion8b" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-34" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/U6CjbCJcwoqlL3xTUcIc8Sz6nXb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-34" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RjyLbyg9foTldsxdZwFcWWwOnFg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-36" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HSuhb5QY4o77G4xI2ATcUjqRncf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="36" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fe1Lbl6VFo80M1x3c41cRgmonFe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-36" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UqnDbSjGso3Ht6xp9sccUNCrnNb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="36" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AIfmbueV7oo93lxNhs4cJdODnx0" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-36" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ORtkbO5RCoSUI6xv12Kcsmfgn9c" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="36" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OJ10bsufUoNppYxubTzcSdYln9e" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-36" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F6HhbjkNYoAMAVxzz9FcbHp9npb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="36" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DXvrbqjzFoI8ezxzQHOcrd5MnOc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-37" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DMEBbuXeIoATxfxeNbWcmPSSnce" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-36" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M3XZbAt5hoS75NxvALacieEhnyZ" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="36" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IZAOb0pRoo0WqFx3WEJcYpkbnth" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-37" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H2Y5bf8xrokDlLxfym2cbz1inOg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-37" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LTF6b4Ph6oCxF5xjzj8ciVFdndf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-37" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DGuBbB4lnotqzSxzP6McghrLnXk" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="38" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VXJrbMlNDoubqbxwqFlcMSKVn5d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-37" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G90Fbrk1eobtPHxSJ3eclLDZnBg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="38" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JNdHbDSnZoQrGXxD7HvcnixYnyf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="38" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FcjYbeg79oRXqTxYg0rcP24anpc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="38" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I2c8bEvnPo3RLaxoj8EczjYingg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="38" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TVsLbWs90ovVkdxSZNkcw3IUnbd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-40" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XiYGbTOh6onzXQxtzLdcsMmTnpc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="40" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AGRgbQODXo9rQnxSPt7c0dOhnCd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-40" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QP7ebADCRoZtiUxssC7c4V1sn2b" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="40" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MkOfbxlXnoDSJrxU4WzcldZXn72" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-40" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E2RPbearXoHSimxiuGicFcQCnwg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="40" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CNa1bjyzOoCVQGxmWXHcj1TunGb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-40" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KeNBbVJTBopiOIxBHV0cH4ivn7d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="40" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OfHJbfaAOo6sRnxQJWGc4Fjcnzh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-40" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/U6pSbSZmWo80bxxP8pMco7Dsnpd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="40" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ViKnbzjHaoaV5QxtQfRcjiBAnUg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-42" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/S68yb6o3IoHdObxPLaXc41WMnfc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-42" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SLBcbDxbQoksDCxBry8cwrjUnRf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-42" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IwVNbInPzow4z6xadGVcsd0VnAg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-42" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JWB0bXN4JojTXtxPtNCciHOZnWd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-42" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RtFqbDbWAoSpuFxrOdfcbelWnUf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="43" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XBN8bwGLPoT9t1xf6Lvc2QuLnuh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="43" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P2SZba8dno5MVxxW366cXt8onBl" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="43" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OfbMb3uNLowpLzxZaEEcKfIonSe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="43" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DV8wbVt3Rocus1xwKXpcOGyFnXf" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="43" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DE5sbYtd3oI1HKxCvTocgqZmnlh" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-46" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CF7Db6vPWoMosQxaafQc813vnwl" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="46" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lfx9bcfL9oD7eHxtZ0acVuvlnme" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-46" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZhivbHhSMojV7MxUGAlczS0Enbo" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="46" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Jyl7bYSwVoavWExFSjCc4Rfhn6g" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-46" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ia50bP0AAoIhLkxOVr3cgeyyn5e" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="46" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HlRMbs6QdoXwRjxCw12cwYfinqd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-46" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CClYbJUwtoDcSmxAP8dcEk4cnkb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="46" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LAGWb8hziov48WxOzfJc0JFfnRi" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-46" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NwEEbwxFQotmSExPmeccaSO7nVd" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="46" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TFyTbnrM9oBhwexwlHccRm0ynse" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-48" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GLA8b78IJou1HtxRCXhcFGRcnQC" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="48" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EDEFbKZEgo8xOmxejxocPFxQn3d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-48" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GFqcbmBvWoB5jIx2czlcwfWCnQc" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="48" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GpaubyuwBortwaxCHdkcbJMln2d" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-48" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MUMkbEFfKoDEVfxpTzQc9hu9noe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="48" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EBtMbXp7SoxvhuxgsAfcdrwanZg" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-48" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QDp9b8ORfoRJD9xvT1McD33Yn6b" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="48" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LROSbvVEyoBMyUxv8n7cgOtAnjb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-48" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SqbBbYmzXoV9VoxDsPDcVF8Inbe" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="48" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GJ6Ybb4OnoHvFKxoW9acYjpUnYb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-52" data-pitch="0" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/D7X4b4bmBo9da2xqqICcCgmhnvb" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-52" data-pitch="3" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MOwgbpF7Mo4K5CxVVXLchOdEncS" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-52" data-pitch="6" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZIOtb7qE7oUuPZxWt6ucugoJnke" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-52" data-pitch="9" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QyuUbhGjVoevhixViZWccQYnn0c" width="720" height="900" alt="" loading="lazy" decoding="async">
+              <img class="fig-smile-frame" data-yaw="-52" data-pitch="12" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GikEbTdVCoR2OuxZGktcq8PLnPg" width="720" height="900" alt="" loading="lazy" decoding="async">
+            </div>
             <canvas class="fig-canvas" id="figureCanvas" width="720" height="900" aria-hidden="true"></canvas>
           </div>
           <div class="figure-bubble" aria-hidden="true">Hi, I’m Mitchell</div>
@@ -1053,7 +1287,7 @@ body.modal-open{overflow:hidden}
   var figureGlow = document.getElementById('figureGlow');
   var figureRing = document.getElementById('figureRing');
   var figureOrbit = document.getElementById('figureOrbit');
-  var figureSmileEl = document.getElementById('figureSmile');
+  var figureSmiles = document.getElementById('figureSmiles');
   var figureBubble = figureStage ? figureStage.querySelector('.figure-bubble') : null;
   if (figureStage && figureImgs && figureCanvas && figureCanvas.getContext) {
     var figCtx = figureCanvas.getContext('2d');
@@ -1061,11 +1295,11 @@ body.modal-open{overflow:hidden}
     var CW = figureCanvas.width, CH = figureCanvas.height;
     /* yaw is how far the nose travels sideways, pitch how far it drops, both in frame pixels */
     var YAW_MAX = 46, PITCH_MAX = 12, HYST = 0.45;
-    var MAX_BMP = 36; /* decoded frames kept around (~90 MB at most) */
-    var LAUGH_MS = 3200;
+    var MAX_BMP = 40; /* decoded frames kept around (neutral + smile share the pool) */
+    var LAUGH_MS = 4200;
     var poses = Array.prototype.slice.call(figureImgs.querySelectorAll('.fig-frame')).map(function(el){
       return {
-        el: el,
+        el: el, sm: false,
         yaw: parseFloat(el.getAttribute('data-yaw')) || 0,
         pitch: parseFloat(el.getAttribute('data-pitch')) || 0,
         loaded: false, /* the image itself has arrived */
@@ -1074,10 +1308,17 @@ body.modal-open{overflow:hidden}
         raw: false     /* no createImageBitmap here: paint the element itself */
       };
     });
-    /* the laugh frame: same geometry as the 0/0 pose, only the mouth is open */
-    var smile = figureSmileEl ? {key: 'smile', yaw: 0, pitch: 0, loaded: false, bmp: null, pending: false, raw: false} : null;
+    /* the smile grid: same 46 yaw x 5 pitch poses, only the expression differs */
+    var smilePoses = figureSmiles ? Array.prototype.slice.call(figureSmiles.querySelectorAll('.fig-smile-frame')).map(function(el){
+      return {
+        el: el, sm: true,
+        yaw: parseFloat(el.getAttribute('data-yaw')) || 0,
+        pitch: parseFloat(el.getAttribute('data-pitch')) || 0,
+        loaded: false, bmp: null, pending: false, raw: false
+      };
+    }) : [];
     var shown = null, want = null, live = false, pool = [];
-    var laughing = false, laughUntil = 0;
+    var laughing = false, laughUntil = 0, smileActive = false;
     var bubbleText = figureBubble ? figureBubble.textContent : '';
 
     function poseDist(p, yaw, pitch){
@@ -1090,7 +1331,7 @@ body.modal-open{overflow:hidden}
       while (pool.length > MAX_BMP && guard < 300) {
         guard++;
         var old = pool.shift();
-        if (old === shown) { pool.push(old); continue; }
+        if (old === shown || old === want) { pool.push(old); continue; }
         if (old.bmp && old.bmp.close) old.bmp.close();
         old.bmp = null;
       }
@@ -1105,36 +1346,42 @@ body.modal-open{overflow:hidden}
         p.bmp = bmp;
         pool.push(p);
         trimPool();
-        if (p === want) pick(yaw, pitch); /* the frame we were waiting for just became drawable */
+        if (p === want && laughing === p.sm) pick(yaw, pitch); /* the frame we were waiting for just became drawable */
       }, function(){
         p.pending = false;
         p.raw = true;
       });
     }
-    function loadSmile(){
-      if (!smile || smile.loaded) return;
-      smile.loaded = true;
-      if (!window.createImageBitmap) { smile.raw = true; return; }
-      createImageBitmap(figureSmileEl).then(function(bmp){
-        smile.bmp = bmp;
-      }, function(){
-        smile.raw = true;
-      });
-    }
-    poses.forEach(function(p){
+    function watchPose(p){
       function ok(){
         if (p.loaded) return;
         p.loaded = true;
         if (!window.createImageBitmap) p.raw = true;
-        if (p === want) ensure(p);
+        if (laughing === p.sm) aim(yaw, pitch);
       }
       if (p.el.complete && p.el.naturalWidth > 0) ok();
       else p.el.addEventListener('load', ok, {once: true});
-    });
-    if (smile) {
-      if (figureSmileEl.complete && figureSmileEl.naturalWidth > 0) loadSmile();
-      else figureSmileEl.addEventListener('load', loadSmile, {once: true});
     }
+    poses.forEach(watchPose);
+    smilePoses.forEach(watchPose);
+
+    /* smile frames stay display:none (so loading=lazy defers them) until the figure is first
+       approached or the page has been idle for a moment; then they stream in quietly */
+    function activateSmile(){
+      if (smileActive || !figureSmiles) return;
+      smileActive = true;
+      figureSmiles.classList.add('is-on');
+    }
+    function scheduleSmileWarmup(){
+      if ('requestIdleCallback' in window) requestIdleCallback(function(){ activateSmile(); }, {timeout: 2600});
+      else setTimeout(activateSmile, 1500);
+    }
+    if (document.readyState === 'complete') setTimeout(scheduleSmileWarmup, 600);
+    else window.addEventListener('load', function(){ setTimeout(scheduleSmileWarmup, 600); }, {once: true});
+    if (!isTouch) {
+      figureStage.addEventListener('pointerenter', activateSmile, {once: true});
+    }
+    figureStage.addEventListener('pointerdown', activateSmile, {once: true});
 
     function paint(p){
       if (!p || p === shown) return;
@@ -1142,7 +1389,7 @@ body.modal-open{overflow:hidden}
       figCtx.clearRect(0, 0, CW, CH);
       figCtx.drawImage(p.bmp || p.el, 0, 0, CW, CH);
       shown = p;
-      figureCanvas.setAttribute('data-pose', p.key || (p.yaw + '/' + p.pitch));
+      figureCanvas.setAttribute('data-pose', (p.sm ? 's:' : 'n:') + p.yaw + '/' + p.pitch);
       if (!live) { live = true; figureImgs.classList.add('is-live'); }
     }
 
@@ -1164,13 +1411,25 @@ body.modal-open{overflow:hidden}
     }
 
     function pick(yaw, pitch){
-      var smileReady = smile && (smile.bmp || smile.raw);
-      /* while smiling the head settles on the front frame and switches to the smile frame */
-      if (laughing && smileReady) {
-        if (Math.abs(yaw) < 1.4 && Math.abs(pitch) < 1.4) { paint(smile); return; }
+      if (laughing && smilePoses.length) {
+        /* while smiling: paint the nearest decoded smile pose for the current angle, and never
+           jump in from a far-away angle just because that is the only smile frame decoded yet */
+        var bsm = null, bsd = Infinity;
+        for (var j = 0; j < smilePoses.length; j++) {
+          var sp = smilePoses[j];
+          if (!(sp.bmp || sp.raw)) continue;
+          var sd = poseDist(sp, yaw, pitch);
+          if (sd < bsd) { bsd = sd; bsm = sp; }
+        }
+        if (!bsm) return;
+        if (bsd > 100) return; /* no smile frame for this angle ready yet: hold the neutral frame */
+        if (bsm === shown) return;
+        if (shown && shown.sm && poseDist(shown, yaw, pitch) - bsd < HYST) return;
+        paint(bsm);
+        return;
       }
       var best = null, bd = Infinity;
-      for (var i = 0; i < poses.length; i++){
+      for (var i = 0; i < poses.length; i++) {
         var p = poses[i];
         if (!(p.bmp || p.raw)) continue;
         var d = poseDist(p, yaw, pitch);
@@ -1179,15 +1438,16 @@ body.modal-open{overflow:hidden}
       if (!best || best === shown) return;
       /* stay on the current pose until another one is clearly nearer, so a cursor resting
          between two frames cannot make the head flip back and forth */
-      if (shown && shown !== smile && poseDist(shown, yaw, pitch) - bd < HYST) return;
+      if (shown && !shown.sm && poseDist(shown, yaw, pitch) - bd < HYST) return;
       paint(best);
     }
 
-    /* the nearest pose that has actually arrived; it is decoded as soon as the cursor asks for it */
+    /* the nearest pose (of the active expression) that has actually arrived; decoded as soon as the cursor asks */
     function aim(yaw, pitch){
+      var set = laughing ? smilePoses : poses;
       var best = null, bd = Infinity;
-      for (var i = 0; i < poses.length; i++){
-        var p = poses[i];
+      for (var i = 0; i < set.length; i++) {
+        var p = set[i];
         if (!p.loaded) continue;
         var d = poseDist(p, yaw, pitch);
         if (d < bd) { bd = d; best = p; }
@@ -1196,8 +1456,9 @@ body.modal-open{overflow:hidden}
     }
     /* decode the frames just around the requested pose, so a sweep never waits on a decode */
     function prefetch(yaw, pitch){
-      for (var i = 0; i < poses.length; i++){
-        var p = poses[i];
+      var set = laughing ? smilePoses : poses;
+      for (var i = 0; i < set.length; i++) {
+        var p = set[i];
         if (!p.loaded || p.bmp || p.raw || p.pending) continue;
         if (Math.abs(p.yaw - yaw) <= 7 && Math.abs(p.pitch - pitch) <= 1.7) ensure(p);
       }
@@ -1267,22 +1528,25 @@ body.modal-open{overflow:hidden}
     window.addEventListener('touchend', touchEnd, {passive:true});
     window.addEventListener('touchcancel', touchEnd, {passive:true});
 
-    /* ---------- click the figure: a few seconds of laughing ---------- */
+    /* ---------- click the figure: a few seconds of smiling that still follows the pointer ---------- */
     function endLaugh(){
       if (!laughing) return;
       laughing = false;
       figureStage.classList.remove('is-laugh');
       if (figureBubble) figureBubble.textContent = bubbleText;
       if (!hovering && isTouch) figureStage.classList.remove('is-hover');
+      aim(yaw, pitch);
     }
     function startLaugh(){
-      if (reduce || !smile) return;
+      if (reduce || !smilePoses.length) return;
       if (performance.now() - lastTouchDragAt < 450) return;
-      if (!(smile.bmp || smile.raw)) return;
+      activateSmile();
       laughing = true;
       laughUntil = performance.now() + LAUGH_MS;
       figureStage.classList.add('is-laugh', 'is-hover');
       if (figureBubble) figureBubble.textContent = 'Hi there!';
+      aim(yaw, pitch);
+      pick(yaw, pitch);
     }
     figureStage.addEventListener('click', startLaugh);
 
@@ -1314,14 +1578,9 @@ body.modal-open{overflow:hidden}
       var wantYaw = yawT + drift * idleW * 0.26 * YAW_MAX;
       var wantPitch = pitchT + (Math.sin(now * 0.000163 + seed * 2.3) * 0.5 + 0.5) * idleW * 2.2;
 
-      /* the head eases toward the pose the cursor asks for (or snaps politely to front to laugh) */
-      if (laughing) {
-        yaw += (0 - yaw) * (1 - Math.pow(0.86, step));
-        pitch += (0 - pitch) * (1 - Math.pow(0.86, step));
-      } else {
-        yaw += (wantYaw - yaw) * (1 - Math.pow(0.895, step));
-        pitch += (wantPitch - pitch) * (1 - Math.pow(0.9, step));
-      }
+      /* the head eases toward the pose the cursor asks for, smiling or not */
+      yaw += (wantYaw - yaw) * (1 - Math.pow(0.895, step));
+      pitch += (wantPitch - pitch) * (1 - Math.pow(0.9, step));
       aim(yaw, pitch);
       if ((pfTick++ & 7) === 0) prefetch(yaw, pitch);
       pick(yaw, pitch);
