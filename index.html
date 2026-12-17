@@ -232,7 +232,7 @@ body.modal-open{overflow:hidden}
 .pm-ambient{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .pm-glow{position:absolute;left:0;top:0;width:70vw;height:70vw;max-width:960px;max-height:960px;margin:-35vw 0 0 -35vw;border-radius:50%;background:radial-gradient(circle,rgba(69,92,233,.42) 0%,rgba(69,92,233,.16) 38%,rgba(69,92,233,0) 68%);filter:blur(24px);will-change:transform;opacity:.8}
 .pm-ghost{position:absolute;right:-.05em;top:4vh;font-size:clamp(15rem,38vw,40rem);font-weight:600;line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.13);will-change:transform;user-select:none;font-variant-numeric:tabular-nums}
-.pm-scroll{position:absolute;inset:0;z-index:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:clamp(1.4rem,4vh,2.4rem) var(--pad) 3rem}
+.pm-scroll{position:absolute;inset:0;z-index:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:clamp(1.4rem,4vh,2.4rem) var(--pad) 6.2rem}
 .pm-inner{max-width:1280px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
 .pm-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .pm-index{font-size:.85rem;letter-spacing:.08em;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
@@ -288,6 +288,18 @@ body.modal-open{overflow:hidden}
 .pm-progress-label{writing-mode:vertical-rl;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.38)}
 .pm-progress-rail{width:2px;height:110px;background:rgba(255,255,255,.14);overflow:hidden;border-radius:2px}
 .pm-progress-rail i{display:block;width:100%;height:100%;background:var(--blue);transform-origin:top center;transform:scaleY(0);will-change:transform}
+/* floating prev / next switcher: always in reach, no need to scroll to the footer */
+.pm-switch{position:fixed;left:50%;bottom:clamp(.9rem,2.6vh,1.8rem);transform:translateX(-50%) translateY(12px);z-index:1312;display:flex;align-items:center;gap:.4rem;padding:.4rem;border-radius:999px;background:rgba(20,21,24,.72);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 34px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .5s ease .45s,transform .7s var(--ease) .45s}
+.project-modal.open .pm-switch{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);transition-delay:.6s}
+.pm-switch-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
+.pm-switch-btn:hover,.pm-switch-btn:focus-visible{background:#fff;color:var(--dark);border-color:#fff;outline:none}
+.pm-switch-btn:active{transform:scale(.92)}
+.pm-switch-btn svg{display:block;width:18px;height:18px}
+.pm-switch-count{min-width:4.4rem;text-align:center;font-size:.82rem;letter-spacing:.08em;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pm-switch-count b{font-weight:500;color:#fff}
+.pm-switch-count i{font-style:normal;margin:0 .35em;color:rgba(255,255,255,.32)}
+.pm-switch-hint{display:none;font-size:.64rem;letter-spacing:.08em;color:rgba(255,255,255,.38);padding:0 .75rem 0 .45rem;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.pm-switch-hint{display:inline}}
 
 /* ---------- Responsive ---------- */
 @media (max-width:900px){
@@ -354,8 +366,8 @@ body.modal-open{overflow:hidden}
   <div class="header-left"><span class="status-dot"></span>Located in Shenzhen, China</div>
   <div class="header-mark">MC©</div>
   <nav class="header-nav" aria-label="主导航">
-    <a href="#work" class="nav-link" data-cursor="link">Work</a>
     <a href="#about" class="nav-link" data-cursor="link">About</a>
+    <a href="#work" class="nav-link" data-cursor="link">Work</a>
     <a href="#contact" class="nav-link" data-cursor="link">Contact</a>
   </nav>
 </header>
@@ -871,6 +883,42 @@ body.modal-open{overflow:hidden}
     </div>
   </div>
 
+  <!-- ===== About ===== -->
+  <section class="section about" id="about">
+    <span class="section-label reveal"><span>About — 关于</span></span>
+    <h2 class="about-title reveal" style="margin-top:1.6rem"><span>你好，我是<i>Mitchell Chen</i>。</span></h2>
+    <p class="about-lead reveal"><span>在一家出海智能家居品牌负责 App 用户策略与生命周期运营。2021 年毕业加入，5 年多里把 5 个触达渠道从 0 到 1 搭成平台，也把点击率、留存与送达率变成了可复用的方法。我相信好的增长，是清晰理解用户之后，把每个细节做深做透。</span></p>
+
+    <div class="skills">
+      <div class="skill reveal"><span>
+        <div class="skill-num">01</div>
+        <h4>Lifecycle Strategy<small>生命周期与分层</small></h4>
+        <p>按新手、成长、成熟、沉默、流失五阶段设计差异化旅程，用行为数据与「魔法数字」定义每一层的触发时机。</p>
+      </span></div>
+      <div class="skill reveal" style="--d:.08s"><span>
+        <div class="skill-num">02</div>
+        <h4>CRM &amp; Automation<small>五渠道触达与自动化</small></h4>
+        <p>EDM / Push / Banner / Inbox / Popup 五渠道运营；自动化推送联动 CDP 分群每日更新，月省 30+ 运营工时。</p>
+      </span></div>
+      <div class="skill reveal" style="--d:.16s"><span>
+        <div class="skill-num">03</div>
+        <h4>Data &amp; Experimentation<small>数据与实验</small></h4>
+        <p>神策 SA 分析师认证；建成 68 指标 BI 看板与 8,950 条触达任务数据资产，用 A/B 实验验证每一次策略迭代。</p>
+      </span></div>
+      <div class="skill reveal" style="--d:.24s"><span>
+        <div class="skill-num">04</div>
+        <h4>Deliverability &amp; AI<small>送达率与 AI 应用</small></h4>
+        <p>主导 EDM 邮件信誉修复与「近 30 天打开」策略（CTR +110%）；推动 ChatGPT + DeepSeek 文案校对落地，效率 +30%+。</p>
+      </span></div>
+    </div>
+
+    <div class="about-meta">
+      <div class="reveal"><span><em>Based in</em>Shenzhen, China</span></div>
+      <div class="reveal" style="--d:.08s"><span><em>Focus</em>User Lifecycle · CRM · Automation</span></div>
+      <div class="reveal" style="--d:.16s"><span><em>Languages</em>中文 · English</span></div>
+    </div>
+  </section>
+
   <!-- ===== Work ===== -->
   <section class="section work" id="work">
     <div class="section-head">
@@ -1082,43 +1130,13 @@ body.modal-open{overflow:hidden}
       <span class="pm-progress-label">Scroll</span>
       <span class="pm-progress-rail"><i id="pmProgressFill"></i></span>
     </div>
+    <div class="pm-switch" role="group" aria-label="切换项目">
+      <button type="button" class="pm-switch-btn" id="pmArrowPrev" data-cursor="link" aria-label="上一个项目" title="上一个项目（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="pm-switch-count"><b id="pmSwitchCur">01</b><i>/</i><span>11</span></span>
+      <button type="button" class="pm-switch-btn" id="pmArrowNext" data-cursor="link" aria-label="下一个项目" title="下一个项目（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="pm-switch-hint" aria-hidden="true">← → 切换</span>
+    </div>
   </div>
-
-  <!-- ===== About ===== -->
-  <section class="section about" id="about">
-    <span class="section-label reveal"><span>About — 关于</span></span>
-    <h2 class="about-title reveal" style="margin-top:1.6rem"><span>你好，我是<i>Mitchell Chen</i>。</span></h2>
-    <p class="about-lead reveal"><span>在一家出海智能家居品牌负责 App 用户策略与生命周期运营。2021 年毕业加入，5 年多里把 5 个触达渠道从 0 到 1 搭成平台，也把点击率、留存与送达率变成了可复用的方法。我相信好的增长，是清晰理解用户之后，把每个细节做深做透。</span></p>
-
-    <div class="skills">
-      <div class="skill reveal"><span>
-        <div class="skill-num">01</div>
-        <h4>Lifecycle Strategy<small>生命周期与分层</small></h4>
-        <p>按新手、成长、成熟、沉默、流失五阶段设计差异化旅程，用行为数据与「魔法数字」定义每一层的触发时机。</p>
-      </span></div>
-      <div class="skill reveal" style="--d:.08s"><span>
-        <div class="skill-num">02</div>
-        <h4>CRM &amp; Automation<small>五渠道触达与自动化</small></h4>
-        <p>EDM / Push / Banner / Inbox / Popup 五渠道运营；自动化推送联动 CDP 分群每日更新，月省 30+ 运营工时。</p>
-      </span></div>
-      <div class="skill reveal" style="--d:.16s"><span>
-        <div class="skill-num">03</div>
-        <h4>Data &amp; Experimentation<small>数据与实验</small></h4>
-        <p>神策 SA 分析师认证；建成 68 指标 BI 看板与 8,950 条触达任务数据资产，用 A/B 实验验证每一次策略迭代。</p>
-      </span></div>
-      <div class="skill reveal" style="--d:.24s"><span>
-        <div class="skill-num">04</div>
-        <h4>Deliverability &amp; AI<small>送达率与 AI 应用</small></h4>
-        <p>主导 EDM 邮件信誉修复与「近 30 天打开」策略（CTR +110%）；推动 ChatGPT + DeepSeek 文案校对落地，效率 +30%+。</p>
-      </span></div>
-    </div>
-
-    <div class="about-meta">
-      <div class="reveal"><span><em>Based in</em>Shenzhen, China</span></div>
-      <div class="reveal" style="--d:.08s"><span><em>Focus</em>User Lifecycle · CRM · Automation</span></div>
-      <div class="reveal" style="--d:.16s"><span><em>Languages</em>中文 · English</span></div>
-    </div>
-  </section>
 
   <!-- ===== Contact ===== -->
   <section class="section contact" id="contact">
@@ -2195,6 +2213,8 @@ body.modal-open{overflow:hidden}
     var p = projects[i];
     currentProject = i;
     document.getElementById('pmIndex').textContent = pad2(i + 1) + ' / ' + pad2(projects.length);
+    var swCur = document.getElementById('pmSwitchCur');
+    if (swCur) swCur.textContent = pad2(i + 1);
     if (pmGhost) pmGhost.textContent = pad2(i + 1);
     splitTitle(p.title);
     pmTags.textContent = p.tags;
@@ -2233,9 +2253,16 @@ body.modal-open{overflow:hidden}
     renderMarquee(p);
 
     var nextIdx = (i + 1) % projects.length;
+    var prevIdx = (i - 1 + projects.length) % projects.length;
     var nextBtn = document.getElementById('pmNext');
-    nextBtn.textContent = pad2(nextIdx + 1) + ' — ' + projects[nextIdx].title + ' →';
-    nextBtn.setAttribute('data-next', nextIdx);
+    if (nextBtn) {
+      nextBtn.textContent = pad2(nextIdx + 1) + ' — ' + projects[nextIdx].title + ' →';
+      nextBtn.setAttribute('data-next', nextIdx);
+    }
+    var aPrev = document.getElementById('pmArrowPrev');
+    var aNext = document.getElementById('pmArrowNext');
+    if (aPrev) { aPrev.setAttribute('aria-label', '上一个项目：' + projects[prevIdx].title); aPrev.title = '上一个项目：' + projects[prevIdx].title + '（←）'; }
+    if (aNext) { aNext.setAttribute('aria-label', '下一个项目：' + projects[nextIdx].title); aNext.title = '下一个项目：' + projects[nextIdx].title + '（→）'; }
 
     [pmTitle, pmTags, pmGrid, pmMarqueeWrap, pmFoot].forEach(function(el){ if (el) el.classList.remove('is-in'); });
   }
@@ -2339,6 +2366,29 @@ body.modal-open{overflow:hidden}
     try { history.pushState({project:i}, '', '#project-' + (i + 1)); } catch(e){}
   }
 
+  /* switch the visible project in place: used by the footer link, the floating prev / next
+     buttons, the left / right arrow keys and a horizontal swipe on touch screens */
+  function goProject(idx){
+    if (!projects.length) return;
+    idx = ((idx % projects.length) + projects.length) % projects.length;
+    renderProject(idx);
+    if (pmScroll) pmScroll.scrollTop = 0;
+    pmScrollY = 0;
+    onPmScroll();
+    if (pmHead) { pmHead.style.transform = 'none'; pmHead.style.opacity = '1'; }
+    if (pmGhost) pmGhost.style.transform = 'none';
+    playModalIntro();
+    try {
+      if (history.state && typeof history.state.project === 'number') {
+        history.replaceState({project: idx}, '', '#project-' + (idx + 1));
+      } else {
+        /* opened from a deep link: keep the URL hash in step without adding history entries */
+        history.replaceState(null, '', location.pathname + location.search + '#project-' + (idx + 1));
+      }
+    } catch(e){}
+  }
+  function stepProject(dir){ goProject(currentProject + dir); }
+
   function closeProject(){
     /* If we pushed a history entry, the browser Back closes the modal (and popstate hides it).
        Otherwise hide directly and clean the hash. */
@@ -2367,23 +2417,38 @@ body.modal-open{overflow:hidden}
     document.getElementById('pmClose').addEventListener('click', closeProject);
     document.getElementById('pmBack').addEventListener('click', closeProject);
     document.getElementById('pmNext').addEventListener('click', function(){
-      var nextIdx = parseInt(this.getAttribute('data-next'), 10) || 0;
-      renderProject(nextIdx);
-      if (pmScroll) pmScroll.scrollTop = 0;
-      pmScrollY = 0;
-      onPmScroll();
-      if (pmHead) { pmHead.style.transform = 'none'; pmHead.style.opacity = '1'; }
-      if (pmGhost) pmGhost.style.transform = 'none';
-      playModalIntro();
-      try {
-        if (history.state && typeof history.state.project === 'number') {
-          history.replaceState({project: nextIdx}, '', '#project-' + (nextIdx + 1));
-        }
-      } catch(e){}
+      var nx = parseInt(this.getAttribute('data-next'), 10);
+      if (isNaN(nx)) nx = currentProject + 1;
+      goProject(nx);
     });
+    var pmPrevBtn = document.getElementById('pmArrowPrev');
+    var pmNextArrow = document.getElementById('pmArrowNext');
+    if (pmPrevBtn) pmPrevBtn.addEventListener('click', function(){ stepProject(-1); });
+    if (pmNextArrow) pmNextArrow.addEventListener('click', function(){ stepProject(1); });
     document.addEventListener('keydown', function(e){
-      if (e.key === 'Escape' && modalOpen) closeProject();
+      if (!modalOpen) return;
+      if (e.key === 'Escape') { closeProject(); return; }
+      if (e.repeat) return;
+      var tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepProject(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepProject(-1); }
     });
+    /* touch: swipe left / right to move between projects */
+    if (pmScroll) {
+      var swX = 0, swY = 0, swT = 0;
+      pmScroll.addEventListener('touchstart', function(e){
+        if (e.touches.length !== 1) return;
+        swX = e.touches[0].clientX; swY = e.touches[0].clientY; swT = performance.now();
+      }, {passive:true});
+      pmScroll.addEventListener('touchend', function(e){
+        if (e.changedTouches.length !== 1) return;
+        var dx = e.changedTouches[0].clientX - swX, dy = e.changedTouches[0].clientY - swY;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.6 && performance.now() - swT < 600) {
+          stepProject(dx < 0 ? 1 : -1);
+        }
+      }, {passive:true});
+    }
     /* Browser / Android back button closes the modal instead of leaving the page */
     window.addEventListener('popstate', function(e){
       if (e.state && typeof e.state.project === 'number') {
