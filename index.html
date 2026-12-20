@@ -70,7 +70,7 @@ img{max-width:100%;display:block}
 .cursor.is-view .cursor-label{opacity:1;transform:scale(1)}
 /* blank-area click: an ink ring that blooms out of the click point and fades (zakaullahwaheed.com) */
 .click-fx{position:fixed;inset:0;z-index:9997;pointer-events:none;overflow:hidden}
-.click-ring{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border:1.5px solid #fff;border-radius:50%;opacity:0;will-change:transform,opacity;animation:clickRing .55s cubic-bezier(.1,.7,.3,1) both;mix-blend-mode:difference}
+.click-ring{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border:1.5px solid var(--dark);border-radius:50%;opacity:0;will-change:transform,opacity;animation:clickRing .55s cubic-bezier(.1,.7,.3,1) both}
 @keyframes clickRing{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(2.8)}}
 @media (pointer:coarse){.cursor{display:none}}
 
@@ -1420,10 +1420,13 @@ body.modal-open{overflow:hidden}
       if (p.ringMask) return p.ringMask;
       var src = p.bmp || p.el;
       if (!src) return null;
+      var tmp = document.createElement('canvas');
+      tmp.width = 180; tmp.height = 225;
+      tmp.getContext('2d').drawImage(src, 0, 0, 180, 225);
       var c = document.createElement('canvas');
       c.width = 180; c.height = 225;
       var x = c.getContext('2d');
-      for (var k = 0; k < 8; k++) x.drawImage(src, 0, 0, 180, 225);
+      for (var k = 0; k < 32; k++) x.drawImage(tmp, 0, 0); /* stamp alpha into a near-binary cut-out */
       p.ringMask = c;
       return c;
     }
@@ -1449,9 +1452,9 @@ body.modal-open{overflow:hidden}
       c.stroke();
       c.restore();
       var ang = (deg - 90) * Math.PI / 180;
-      var ox = cx + Math.cos(ang) * (r + s), oy = cy + Math.sin(ang) * (r + s);
-      c.beginPath(); c.arc(ox, oy, 9.5 * s, 0, Math.PI * 2); c.fillStyle = 'rgba(69,92,233,.16)'; c.fill();
-      c.beginPath(); c.arc(ox, oy, 4.5 * s, 0, Math.PI * 2); c.fillStyle = '#455CE9'; c.fill();
+      var dotX = cx + Math.cos(ang) * (r + s), dotY = cy + Math.sin(ang) * (r + s);
+      c.beginPath(); c.arc(dotX, dotY, 9.5 * s, 0, Math.PI * 2); c.fillStyle = 'rgba(69,92,233,.16)'; c.fill();
+      c.beginPath(); c.arc(dotX, dotY, 4.5 * s, 0, Math.PI * 2); c.fillStyle = '#455CE9'; c.fill();
       var m = shown && ringMaskFor(shown);
       if (m) {
         c.globalCompositeOperation = 'destination-out';
