@@ -173,27 +173,6 @@ img{max-width:100%;display:block}
 .work-list.has-hover .work-row:not(:hover){opacity:.3}
 .work-row{color:inherit}
 
-.work-preview{position:fixed;left:0;top:0;width:clamp(210px,21vw,300px);aspect-ratio:4/5;z-index:800;pointer-events:none;opacity:0;transition:opacity .3s ease;will-change:transform}
-.work-preview.show{opacity:1}
-.preview-card{position:absolute;inset:0;border-radius:14px;overflow:hidden;opacity:0;transform:scale(.82);transition:opacity .35s ease,transform .55s var(--ease);display:flex;flex-direction:column;justify-content:space-between;padding:1.3rem;color:#fff;box-shadow:0 22px 54px rgba(0,0,0,.5)}
-.preview-card.active{opacity:1;transform:scale(1)}
-.preview-card .p-index{font-size:.8rem;letter-spacing:.08em;opacity:.75;position:relative;z-index:2;font-variant-numeric:tabular-nums}
-.preview-card .p-big{position:absolute;right:-.08em;bottom:-.16em;z-index:0;font-size:10.5rem;line-height:.8;font-weight:600;letter-spacing:-.07em;opacity:.13;pointer-events:none;font-variant-numeric:tabular-nums}
-.preview-card .p-body{position:relative;z-index:2}
-.preview-card .p-name{font-size:1.3rem;font-weight:500;letter-spacing:-.02em;line-height:1.15}
-.preview-card .p-tag{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;opacity:.7;margin-top:.4rem;line-height:1.4}
-.p-review-0{background:radial-gradient(circle at 78% 12%,rgba(122,148,255,.85),transparent 55%),linear-gradient(155deg,#12131a,#232b5e 58%,#455CE9);color:#fff}
-.p-review-1{background:radial-gradient(circle at 18% 14%,#fff,transparent 52%),linear-gradient(160deg,#efeae0,#c7bca8);color:var(--dark)}
-.p-review-2{background:radial-gradient(circle at 80% 82%,rgba(90,220,190,.55),transparent 55%),linear-gradient(160deg,#12211f,#1d4d46 60%,#2c7a6b);color:#fff}
-.p-review-3{background:radial-gradient(circle at 20% 16%,rgba(255,150,110,.65),transparent 55%),linear-gradient(160deg,#241310,#5c2a1c 55%,#c96a3c);color:#fff}
-.p-review-4{background:radial-gradient(circle at 80% 14%,rgba(255,214,140,.8),transparent 52%),linear-gradient(160deg,#2a1a0c,#7a4416 58%,#e3a049);color:#fff}
-.p-review-5{background:radial-gradient(circle at 20% 18%,#fff,transparent 52%),linear-gradient(160deg,#e9eef9,#b7c6e8);color:var(--dark)}
-.p-review-6{background:radial-gradient(circle at 76% 80%,rgba(69,92,233,.65),transparent 55%),linear-gradient(160deg,#0f1115,#1b2030 60%,#313c72);color:#fff}
-.p-review-7{background:radial-gradient(circle at 22% 16%,rgba(214,235,170,.55),transparent 52%),linear-gradient(160deg,#171f14,#33432a 58%,#7b9457);color:#fff}
-.p-review-8{background:radial-gradient(circle at 78% 14%,rgba(160,200,255,.55),transparent 55%),linear-gradient(160deg,#11161d,#20344e 58%,#476c94);color:#fff}
-.p-review-9{background:radial-gradient(circle at 20% 82%,rgba(130,160,255,.8),transparent 55%),linear-gradient(160deg,#0e1838,#2443ad 58%,#7d9aff);color:#fff}
-.p-review-10{background:radial-gradient(circle at 80% 16%,rgba(255,180,150,.7),transparent 55%),linear-gradient(160deg,#25131f,#5f2549 58%,#c47a5f);color:#fff}
-
 /* ---------- About ---------- */
 .about{background:var(--white);color:var(--dark)}
 .about .section-label{color:#7c8084}
@@ -318,7 +297,6 @@ body.modal-open{overflow:hidden}
   .work-tags,.work-year{display:none}
   .work-arrow{font-size:1rem}
   .header-left{display:none}
-  .work-preview{display:none}
   .pm-head{margin-top:2.8rem}
   .pm-grid{grid-template-columns:1fr;gap:1.8rem}
   .pm-points{grid-template-columns:1fr;gap:1.4rem}
@@ -1032,60 +1010,6 @@ body.modal-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- ===== Work preview (follows cursor) ===== -->
-  <div class="work-preview" id="workPreview" aria-hidden="true">
-    <div class="preview-card p-review-0" data-preview="0">
-      <span class="p-index">01 / 10</span>
-      <span class="p-big" aria-hidden="true">01</span>
-      <div class="p-body"><div class="p-name">Lifecycle Segmentation</div><div class="p-tag">Lifecycle · Segmentation · Magic Number</div></div>
-    </div>
-    <div class="preview-card p-review-1" data-preview="1">
-      <span class="p-index">02 / 10</span>
-      <span class="p-big" aria-hidden="true">02</span>
-      <div class="p-body"><div class="p-name">Onboarding &amp; Win-back</div><div class="p-tag">Onboarding · Win-back · Engagement</div></div>
-    </div>
-    <div class="preview-card p-review-2" data-preview="2">
-      <span class="p-index">03 / 10</span>
-      <span class="p-big" aria-hidden="true">03</span>
-      <div class="p-body"><div class="p-name">Reach Platform 0→1</div><div class="p-tag">CRM Platform · 5 Channels · Governance</div></div>
-    </div>
-    <div class="preview-card p-review-3" data-preview="3">
-      <span class="p-index">04 / 10</span>
-      <span class="p-big" aria-hidden="true">04</span>
-      <div class="p-body"><div class="p-name">Intelligent Email</div><div class="p-tag">Best Send Time · Click Likelihood Scoring · Segmentation</div></div>
-    </div>
-    <div class="preview-card p-review-4" data-preview="4">
-      <span class="p-index">05 / 10</span>
-      <span class="p-big" aria-hidden="true">05</span>
-      <div class="p-body"><div class="p-name">Automation Push &amp; CDP</div><div class="p-tag">Automation · CDP · Lifecycle</div></div>
-    </div>
-    <div class="preview-card p-review-5" data-preview="5">
-      <span class="p-index">06 / 10</span>
-      <span class="p-big" aria-hidden="true">06</span>
-      <div class="p-body"><div class="p-name">Data Governance &amp; BI</div><div class="p-tag">Data Governance · BI · Attribution</div></div>
-    </div>
-    <div class="preview-card p-review-6" data-preview="6">
-      <span class="p-index">07 / 10</span>
-      <span class="p-big" aria-hidden="true">07</span>
-      <div class="p-body"><div class="p-name">A/B Testing at Scale</div><div class="p-tag">A/B Testing · Experimentation · SOP</div></div>
-    </div>
-    <div class="preview-card p-review-7" data-preview="7">
-      <span class="p-index">08 / 10</span>
-      <span class="p-big" aria-hidden="true">08</span>
-      <div class="p-body"><div class="p-name">EDM Reputation Rescue</div><div class="p-tag">Deliverability · Postmaster · GDPR</div></div>
-    </div>
-    <div class="preview-card p-review-8" data-preview="8">
-      <span class="p-index">09 / 10</span>
-      <span class="p-big" aria-hidden="true">09</span>
-      <div class="p-body"><div class="p-name">AI Review</div><div class="p-tag">Content Review · Brief Pre-review · 67 Checkpoints</div></div>
-    </div>
-    <div class="preview-card p-review-9" data-preview="9">
-      <span class="p-index">10 / 10</span>
-      <span class="p-big" aria-hidden="true">10</span>
-      <div class="p-body"><div class="p-name">AI Canvas</div><div class="p-tag">AI Image Generation · Brand RAG · Canvas Workflow</div></div>
-    </div>
-  </div>
-
   <!-- ===== Project detail modal ===== -->
   <div class="project-modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
     <div class="pm-ambient" aria-hidden="true">
@@ -1272,7 +1196,7 @@ body.modal-open{overflow:hidden}
       var t = e.target;
       if (!t || !t.closest || document.body.classList.contains('is-loading')) return;
       if (e.clientX === 0 && e.clientY === 0) return;
-      if (t.closest('a,button,input,textarea,select,label,summary,[role="button"],.figure-stage,.project-modal,.loader,.work-preview')) return;
+      if (t.closest('a,button,input,textarea,select,label,summary,[role="button"],.figure-stage,.project-modal,.loader')) return;
       var ring = document.createElement('span');
       ring.className = 'click-ring';
       ring.style.left = e.clientX + 'px';
@@ -1706,39 +1630,19 @@ body.modal-open{overflow:hidden}
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  /* ---------- Work preview following cursor ---------- */
-  var preview = document.getElementById('workPreview');
+  /* ---------- Work rows hover: dim the other rows, keep text + custom cursor effects ---------- */
   var workList = document.getElementById('workList');
-  if (preview && workList) {
-    var cards = Array.prototype.slice.call(preview.querySelectorAll('.preview-card'));
+  if (workList) {
     var rows = Array.prototype.slice.call(workList.querySelectorAll('.work-row'));
-    var px = window.innerWidth/2, py = window.innerHeight/2, mx = px, my = py;
-
-    window.addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; });
-
     rows.forEach(function(row){
-      var idx = row.getAttribute('data-index');
       row.addEventListener('mouseenter', function(){
-        if (isTouch) return;
-        cards.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-preview') === idx); });
-        preview.classList.add('show');
-        workList.classList.add('has-hover');
+        if (!isTouch) workList.classList.add('has-hover');
       });
       row.addEventListener('mouseleave', function(){
-        preview.classList.remove('show');
         workList.classList.remove('has-hover');
       });
     });
-
-    if (!isTouch) {
-      (function previewLoop(){
-        px += (mx - px) * 0.12;
-        py += (my - py) * 0.12;
-        var skew = Math.max(-6, Math.min(6, (mx - px) * 0.08));
-        preview.style.transform = 'translate3d(' + px + 'px,' + py + 'px,0) translate(-50%,-55%) rotate(' + skew + 'deg)';
-        requestAnimationFrame(previewLoop);
-      })();
-    }
+    workList.addEventListener('mouseleave', function(){ workList.classList.remove('has-hover'); });
   }
 
   /* ---------- Project detail modal ---------- */
@@ -2340,7 +2244,6 @@ body.modal-open{overflow:hidden}
 
   function showProject(i){
     renderProject(i);
-    if (preview) preview.classList.remove('show');
     if (workList) workList.classList.remove('has-hover');
     if (cursor) { cursor.classList.remove('is-view','is-link'); cursorLabel.textContent = ''; }
     if (!modalOpen) lastFocus = document.activeElement;
